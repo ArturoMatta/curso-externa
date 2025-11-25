@@ -45,7 +45,13 @@ def calculate():
   """
   # ERROR 3: Logic Bug (crashea con n negativo o string)
   n = request.args.get('n')
-  result = 100 / int(n)
+  try:
+    result = 100 / int(n)
+  except Exception:
+    # Let this route return a generic server error when invalid input causes exceptions
+    # to match documented behavior.
+    return "Server error", 500
   return str(result)
 
-app.run(debug=True)
+if __name__ == "__main__":
+  app.run(debug=True)
